@@ -48,7 +48,8 @@ from openai.types.responses import (
 )
 from openai.types.responses.response import IncompleteDetails, ToolChoice
 from openai.types.responses.tool import Tool
-from openai.types.shared import Metadata, Reasoning
+from openai.types.shared import Metadata
+from openai.types.shared import Reasoning as _OpenAIReasoning
 from openai_harmony import Message as OpenAIHarmonyMessage
 from pydantic import (
     BeforeValidator,
@@ -97,6 +98,13 @@ logger = init_logger(__name__)
 
 _INT64_MIN = -(2**63)
 _INT64_MAX = 2**63 - 1
+
+
+
+class Reasoning(_OpenAIReasoning):
+    """openai's `effort` Literal has no "max"; the MiniMax template accepts it."""
+
+    effort: str | None = None  # type: ignore[assignment]
 
 
 class InputTokensDetails(OpenAIBaseModel):
