@@ -104,6 +104,11 @@ from vllm.model_executor.kernels.linear.mxfp6 import (
     MxFp6LinearKernel,
     MxFp6LinearLayerConfig,
 )
+from vllm.model_executor.kernels.linear.mxfp6.aiter_flydsl import (
+    AiterFlyDSLMxfp4LinearKernel,
+    AiterFlyDSLMxfp6LinearKernel,
+    AiterFlyDSLMxfp8Fp6LinearKernel,
+)
 from vllm.model_executor.kernels.linear.mxfp6.emulation import (
     EmulationMxfp6LinearKernel,
 )
@@ -386,6 +391,9 @@ _LINEAR_BACKEND_KERNEL_MAP: dict[str, set[type[LinearKernel]]] = {
         AiterPreshuffledPerTokenFp8ScaledMMLinearKernel,
         AiterTritonPerTensorFp8ScaledMMLinearKernel,
         AiterMxfp4LinearKernel,
+        AiterFlyDSLMxfp4LinearKernel,
+        AiterFlyDSLMxfp6LinearKernel,
+        AiterFlyDSLMxfp8Fp6LinearKernel,
     },
     "machete": {
         MacheteLinearKernel,
@@ -603,6 +611,8 @@ _POSSIBLE_MXFP8_KERNELS: dict[PlatformEnum, list[type[Mxfp8LinearKernel]]] = {
         TorchMxFp8LinearKernel,
     ],
     PlatformEnum.ROCM: [
+        # MXFP6 activations (MXFP8 weights): FlyDSL MX GEMM.
+        AiterFlyDSLMxfp8Fp6LinearKernel,
         # AITER's FlyDSL GEMM; can_implement() claims only the (N, K) shapes
         # AITER has tuned, the rest fall through to the next kernel. Kept out
         # of the "aiter" --linear-backend set, which would leave those shapes
@@ -649,6 +659,7 @@ _POSSIBLE_MXFP6_KERNELS: dict[PlatformEnum, list[type[MxFp6LinearKernel]]] = {
         EmulationMxfp6LinearKernel,
     ],
     PlatformEnum.ROCM: [
+        AiterFlyDSLMxfp6LinearKernel,
         EmulationMxfp6LinearKernel,
     ],
 }
@@ -664,6 +675,7 @@ _POSSIBLE_MXFP4_KERNELS: dict[PlatformEnum, list[type[MxFp4LinearKernel]]] = {
     PlatformEnum.ROCM: [
         Rdna3W4A8MxFp4LinearKernel,
         AiterMxfp4LinearKernel,
+        AiterFlyDSLMxfp4LinearKernel,
         EmulationMxfp4LinearKernel,
     ],
     PlatformEnum.XPU: [
@@ -1546,6 +1558,9 @@ __all__ = [
     "init_mxfp6_linear_kernel",
     "EmulationMxfp6LinearKernel",
     "HummingMxFp6LinearKernel",
+    "AiterFlyDSLMxfp4LinearKernel",
+    "AiterFlyDSLMxfp6LinearKernel",
+    "AiterFlyDSLMxfp8Fp6LinearKernel",
     "AiterMxfp4LinearKernel",
     "EmulationMxfp4LinearKernel",
     "FlashInferMxFp4LinearKernel",
