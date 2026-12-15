@@ -125,7 +125,7 @@ class RocmMxfp6Experts(TritonExperts):
         w13_bias: torch.Tensor | None,
         w2_bias: torch.Tensor | None,
         activation_key: QuantKey | None,
-    ) -> mk.Mxfp4MoEWeights:
+    ) -> tuple:
         # The checkpoint layout is kept; `process_weights_after_loading` preshuffles.
         return (
             w13_weight,
