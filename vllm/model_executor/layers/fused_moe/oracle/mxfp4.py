@@ -53,8 +53,8 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
     kInt4Static32,
     kMxfp4Dynamic,
     kMxfp4Static,
+    kMxfp6E2M3Dynamic,
     kMxfp6E2M3Static,
-    kMxfp6E3M2Static,
     kMxfp8Dynamic,
 )
 from vllm.model_executor.layers.quantization.utils.w8a8_utils import all_close_1d
@@ -2272,10 +2272,9 @@ _MXFP4_SCHEME_CANDIDATES: list[tuple[QuantKey, QuantKey | None]] = [
     (kMxfp4Static, kFp8Dynamic128Sym),
     (kMxfp4Static, kFp8StaticTensorSym),
     (kMxfp4Static, None),
-    (kMxfp6E3M2Static, None),
-    (kMxfp6E2M3Static, None),
     # gfx942's load-time int4 requant of Kimi-K3's MXFP4 experts
     (kInt4Static32, None),
+    (kMxfp6E2M3Static, kMxfp6E2M3Dynamic),
 ]
 
 
